@@ -1,0 +1,108 @@
+#!/usr/bin/env bash
+# sigmaos-printing — CUPS printer management for SigmaOS.
+# system-config-printer-style CLI: list printers, default queue, jobs,
+# add network printers, cancel jobs. Wraps lpstat/lpoptions/lpadmin/cancel.
+#
+# Commands:
+#   sigmaos-printing                 Show printers, default, and jobs
+#   sigmaos-printing list            List configured printers
+#   sigmaos-printing default [NAME]  Show or set the default printer
+#   sigmaos-printing jobs [PRINTER]  Show queued jobs
+#   sigmaos-printing add NAME URI    Add a printer (IPP/IPPS/LPD/socket URI)
+#   sigmaos-printing cancel [JOB|--all]
+#                                   Cancel a job, or --all queued jobs
+#   -h, --help                       Show this help
+#
+# Exit code: 0 ok, 1 usage error, 2 CUPS tools missing.
+
+set -u
+
+PROG="sigmaos-printing"
+SUDO="${SIGMAOS_SUDO:-sudo}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  (no args) / status   Show printers, default queue, and pending jobs
+  list                 List configured printers
+  default [NAME]       Show or set the default printer
+  jobs [PRINTER]       Show queued jobs (optionally per printer)
+  add NAME URI         Add a printer — e.g. ipp://192.168.1.10/ipp/print
+  cancel [JOB|--all]   Cancel a job or all queued jobs
+  -h, --help           Show this help
+EOF
+}
+
+need() { command -v "$1" >/dev/null 2>&1 || { echo "$PROG: '$1' not found (is CUPS installed?)" >&2; return 2; }; }
+
+cmd_status() {
+    need lpstat || return 2
+    echo "== Printers =="
+    lpstat -p -d 2>/dev/null || echo "  (none configured)"
+    echo
+    echo "== Jobs =="
+    lpstat -o 2>/dev/null | head -20 || echo "  (queue empty)"
+}
+
+cmd_list() {
+    need lpstat || return 2
+    lpstat -a -v 2>/dev/null || lpstat -p
+}
+
+cmd_default() {
+    need lpoptions || return 2
+    if [[ -n "${1:-}" ]]; then
+        lpoptions -d "$1" && echo "Default printer -> $1"
+    else
+        lpstat -d 2>/dev/null
+    fi
+}
+
+cmd_jobs() {
+    need lpstat || return 2
+    if [[ -n "${1:-}" ]]; then lpstat -o "$1"; else lpstat -o; fi
+}
+
+cmd_add() {
+    local name="${1:-}" uri="${2:-}"
+    [[ -z "$name" || -z "$uri" ]] && { echo "Usage: $PROG add NAME URI" >&2; return 1; }
+    need lpadmin || return 2
+    case "$uri" in
+        ipp://*|ipps://*|lpd://*|socket://*|usb://*|parallel:*|serial:*) ;;
+        *) echo "$PROG: unsupported device URI '$uri'" >&2
+           echo "  expected ipp:// ipps:// lpd:// socket:// usb:// or *:" >&2
+           return 1 ;;
+    esac
+    echo "Adding printer '$name' -> $uri"
+    "$SUDO" lpadmin -p "$name" -E -v "$uri" -m everywhere
+    "$SUDO" cupsenable "$name" 2>/dev/null
+    "$SUDO" cupsaccept "$name" 2>/dev/null
+    echo "Done. Set as default? $PROG default $name"
+}
+
+cmd_cancel() {
+    need cancel || return 2
+    if [[ "${1:-}" == "--all" ]]; then
+        lpstat -o 2>/dev/null | awk '{print $1}' | while read -r job; do
+            [[ -n "$job" ]] && cancel "$job" 2>/dev/null
+        done
+        echo "All queued jobs cancelled."
+    elif [[ -n "${1:-}" ]]; then
+        cancel "$1" && echo "Cancelled $1"
+    else
+        echo "Usage: $PROG cancel <job-id|--all>" >&2
+        return 1
+    fi
+}
+
+case "${1:-status}" in
+    status|"")  cmd_status ;;
+    list)       cmd_list ;;
+    default)    shift; cmd_default "$@" ;;
+    jobs)       shift; cmd_jobs "$@" ;;
+    add)        shift; cmd_add "$@" ;;
+    cancel)     shift; cmd_cancel "$@" ;;
+    -h|--help|help) usage; exit 0 ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac

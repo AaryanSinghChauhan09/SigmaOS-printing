@@ -1,0 +1,26 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-printing"
+kind = "system_tool"
+version = "0.1.0"
+format = "bash"
+id = "sigmaos-printing"
+license = "GPL-3.0-or-later"
+description = "CUPS printer management — list printers, default queue, jobs, add IPP/IPLS/LPD printers, cancel jobs (system-config-printer-style)."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["print_management"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "bash -n clean; status/jobs/cancel-usage verified with live CUPS; URI scheme allowlist tested"
+next_milestone = ""
