@@ -1,6 +1,6 @@
 ---
 name: sigmaos-printing-maintenance
-description: Maintain SigmaOS-printing (sigmaos): CUPS printer management — list printers, default queue, jobs, add IPP/IPLS/LPD printers, cancel jobs (system-config-printer-style).
+description: "Maintain SigmaOS-printing (sigmaos): CUPS printer management — list printers, default queue, jobs, add IPP/IPLS/LPD printers, cancel jobs (system-config-printer-style)."
 ---
 
 # SigmaOS-printing Maintenance & Parity Skill
