@@ -3,7 +3,7 @@ name = "sigmaos-printing"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "CUPS printer management â list printers, default queue, jobs, add IPP/IPLS/LPD printers, cancel jobs (system-config-printer-style)."
+description = "CUPS printer management — list printers, default queue, jobs, add IPP/IPLS/LPD printers, cancel jobs (system-config-printer-style)."
 [[bin]]
 name = "sigmaos-printing"
 path = "src/main.rs"
