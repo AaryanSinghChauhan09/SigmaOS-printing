@@ -26,6 +26,23 @@ Exit code: 0 ok, 1 usage error, 2 CUPS tools missing.
 
 bash -n clean; status/jobs/cancel-usage verified with live CUPS; URI scheme allowlist tested
 
+## Quick start
+
+```sh
+cargo build --release
+cargo run --release -- --help
+# or install: cargo install --path .
+```
+
+```sh
+./sigmaos-printing --help
+```
+
+## What's next
+
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
 ## Build & Test
 
 ```sh

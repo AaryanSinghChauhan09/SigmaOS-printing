@@ -25,12 +25,12 @@ Use this skill whenever modifying `SigmaOS-printing` code, tests, manifests, or 
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Stable
+- **Test Evidence:** bash -n clean; status/jobs/cancel-usage verified with live CUPS; URI scheme allowlist tested
+- **Next Milestone:** See STATUS.md §1 and wiki REMAINING_WORK.md backlog
+- **CI Workflows:** ci.yml
+- **Git State:** `main` @ e886ed9; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
