@@ -1,6 +1,7 @@
 # Changelog
 
-## [0.1.0] - 2026-12-06
+## Unreleased
 
 ### Added
-- Initial SigmaOS printing component
+
+- initial printing component (2026-12-06, `f3a14f5`)
