@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-printing
 - **Description:** CUPS printer management — list printers, default queue, jobs, add IPP/IPLS/LPD printers, cancel jobs (system-config-printer-style).
-- **Implementation:** Rust — 1 source file(s), ~50 LOC + 2 shell script(s), ~112 LOC + shell tool(s): `sigmaos-printing`
-- **Language:** rust · **Maturity:** Stable
+- **Implementation:** 2 shell script(s), ~112 LOC + shell tool(s): `sigmaos-printing`
+- **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** docs: sync STATUS/CHANGELOG from repo state (2026-12-23)
+- **Last commit:** chore(manifest): backfill language field (2026-12-23)
 - **Working tree:** clean
 
 ## Connection status
