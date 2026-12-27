@@ -2,8 +2,8 @@
 
 - **Description:** CUPS printer management — list printers, default queue, jobs, add IPP/IPLS/LPD printers, cancel jobs (system-config-printer-style).
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
-- **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-printing`
+- **Language:** shell · **Maturity:** Stable
+- **Implementation:** shell tool(s): `sigmaos-printing`
 - **Tests:** `tests/` present
 - **Provides:** `print_management`
 
@@ -29,10 +29,6 @@ bash -n clean; status/jobs/cancel-usage verified with live CUPS; URI scheme allo
 ## Quick start
 
 ```sh
-(no build recipe — see AGENTS.md)
-```
-
-```sh
 ./sigmaos-printing --help
 ```
 
@@ -44,7 +40,8 @@ bash -n clean; status/jobs/cancel-usage verified with live CUPS; URI scheme allo
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+bash -n sigmaos-printing
+./sigmaos-printing
 ```
 
 ## Agent notes
