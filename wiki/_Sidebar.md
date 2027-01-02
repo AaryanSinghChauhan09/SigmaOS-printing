@@ -1,6 +1,7 @@
 ## SigmaOS-printing
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-printing — Development Plan
 - [printing_Wiki](printing_Wiki.md) — SigmaOS-printing Component Wiki
 
 ## Fleet
